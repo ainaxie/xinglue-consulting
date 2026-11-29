@@ -1,0 +1,929 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>战略鹰眼 · 新编虚构数据功能演示</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<style>
+:root{
+  --navy:#16305e; --navy2:#1F3864; --blue:#2b6cb0; --blue-l:#4a90d9;
+  --gold:#c9a227; --gold-l:#e6c558;
+  --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0;
+  --txt:#1a202c; --txt2:#5a6b85; --txt3:#8a97ab;
+  --red:#e1493e; --yellow:#ef9f13; --green:#22a06b;
+  --shadow:0 1px 3px rgba(16,42,80,.08),0 4px 16px rgba(16,42,80,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:14px}
+a{text-decoration:none;color:inherit}
+/* ===== 顶部导航 ===== */
+.topbar{background:linear-gradient(90deg,var(--navy) 0%,var(--navy2) 60%,#274b86 100%);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar-in{max-width:1560px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:0 24px;height:64px}
+.logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.logo-mark{width:38px;height:38px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.2);overflow:hidden;padding:3px}
+.logo-mark img{width:100%;height:100%;object-fit:contain}
+.logo-txt b{font-size:19px;letter-spacing:1px;display:block;line-height:1.1}
+.logo-txt span{font-size:10px;color:#9fb4d8;letter-spacing:2px}
+.nav{display:flex;gap:4px;margin-left:8px}
+.nav button{background:none;border:none;color:#c4d2e8;font-size:15px;padding:10px 18px;cursor:pointer;border-radius:8px;font-family:inherit;transition:.2s;position:relative}
+.nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav button.active{background:rgba(201,162,39,.16);color:var(--gold-l);font-weight:600}
+.nav button.active::after{content:"";position:absolute;left:18px;right:18px;bottom:2px;height:3px;background:var(--gold);border-radius:2px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.ent-select{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:7px 12px;border-radius:7px;font-family:inherit;font-size:13px;cursor:pointer}
+.ent-select option{color:#222}
+.date-tag{font-size:12px;color:#9fb4d8}
+.ai-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(90deg,var(--gold),var(--gold-l));color:var(--navy);font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px}
+/* ===== 布局 ===== */
+.wrap{max-width:1560px;margin:0 auto;padding:22px 24px 60px}
+.page{display:none;animation:fade .35s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.page-head h2{font-size:22px;color:var(--navy);font-weight:700}
+.page-head .sub{color:var(--txt2);font-size:13px;margin-top:4px}
+.grid{display:grid;gap:16px}
+.card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:18px 20px;border:1px solid var(--line)}
+.card h3{font-size:15px;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:8px;font-weight:600}
+.card h3 .dot{width:4px;height:15px;background:var(--gold);border-radius:2px}
+/* ===== KPI 卡片 ===== */
+.kpi-row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border-radius:12px;padding:16px;box-shadow:var(--shadow);border:1px solid var(--line);border-top:3px solid var(--blue);position:relative;cursor:pointer;transition:.2s}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(16,42,80,.14)}
+.kpi.red{border-top-color:var(--red)}.kpi.yellow{border-top-color:var(--yellow)}.kpi.green{border-top-color:var(--green)}
+.kpi .nm{font-size:12px;color:var(--txt2);display:flex;justify-content:space-between;align-items:center}
+.kpi .val{font-size:26px;font-weight:800;color:var(--navy);margin:8px 0 2px;font-family:Arial}
+.kpi .val small{font-size:13px;font-weight:500;color:var(--txt3);margin-left:3px}
+.kpi .meta{display:flex;justify-content:space-between;font-size:11px;color:var(--txt2);margin-top:6px}
+.lamp{display:inline-block;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 3px rgba(0,0,0,.05)}
+.lamp.red{background:var(--red);box-shadow:0 0 8px rgba(225,73,62,.6)}
+.lamp.yellow{background:var(--yellow);box-shadow:0 0 8px rgba(239,159,19,.6)}
+.lamp.green{background:var(--green);box-shadow:0 0 8px rgba(34,160,107,.5)}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600}
+.tag.red{background:#fdecea;color:var(--red)}.tag.yellow{background:#fdf3e0;color:#b9790a}.tag.green{background:#e6f6ef;color:var(--green)}
+.tag.blue{background:#e8f0fb;color:var(--blue)}.tag.gray{background:#eef1f5;color:var(--txt2)}.tag.gold{background:#faf3dd;color:#a8861a}
+.rate{font-weight:700;font-family:Arial}
+.rate.red{color:var(--red)}.rate.yellow{color:#c58a08}.rate.green{color:var(--green)}
+/* ===== 图表容器 ===== */
+.chart{width:100%;height:300px}
+.chart-sm{height:230px}
+/* ===== 表格 ===== */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f4f7fb;color:var(--navy);font-weight:600;text-align:left;padding:11px 12px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--line);color:var(--txt)}
+tbody tr{transition:.15s}
+tbody tr:hover{background:#f6f9ff}
+tbody tr.sel{background:#eaf2ff}
+.num{font-family:Arial;font-weight:600}
+.btn{background:var(--blue);color:#fff;border:none;padding:6px 14px;border-radius:6px;font-size:12px;cursor:pointer;font-family:inherit;transition:.2s}
+.btn:hover{background:var(--navy2)}
+.btn.ghost{background:#eef3fb;color:var(--blue)}
+.btn.ghost:hover{background:#dde8f8}
+.btn.gold{background:linear-gradient(90deg,var(--gold),var(--gold-l));color:var(--navy);font-weight:700}
+.btn.gold:hover{filter:brightness(1.05)}
+.btn.sm{padding:4px 10px;font-size:11px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.filters select,.filters input{padding:8px 12px;border:1px solid var(--line);border-radius:7px;font-family:inherit;font-size:13px;background:#fff;color:var(--txt)}
+.filters label{font-size:12px;color:var(--txt2)}
+/* ===== 进度条 ===== */
+.pbar{background:#eaeef4;border-radius:20px;height:8px;overflow:hidden;min-width:70px}
+.pbar>i{display:block;height:100%;border-radius:20px;background:var(--blue)}
+.pbar>i.green{background:var(--green)}.pbar>i.yellow{background:var(--yellow)}.pbar>i.red{background:var(--red)}
+/* ===== 举措 ===== */
+.init-group{margin-bottom:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.init-ghead{display:flex;align-items:center;gap:12px;padding:13px 16px;background:#f4f7fb;cursor:pointer}
+.init-ghead .arrow{transition:.2s;color:var(--txt2)}
+.init-group.open .init-ghead .arrow{transform:rotate(90deg)}
+.init-ghead b{color:var(--navy);font-size:14px}
+.init-gbody{display:none;padding:6px 16px 14px}
+.init-group.open .init-gbody{display:block}
+.init-item{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px dashed var(--line)}
+.init-item:last-child{border:none}
+.init-item .nm{flex:1}
+.init-item .nm b{font-weight:600;font-size:13px}
+.init-item .nm .ms{font-size:11px;color:var(--txt3);margin-top:3px}
+.gantt{position:relative;height:22px;background:#eef2f7;border-radius:6px;flex:1.4;overflow:hidden}
+.gantt .bar{position:absolute;top:3px;bottom:3px;border-radius:5px;background:linear-gradient(90deg,var(--blue),var(--blue-l))}
+.gantt .ms-dot{position:absolute;top:50%;width:9px;height:9px;background:var(--gold);border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--gold)}
+/* ===== 预警 ===== */
+.alert-stat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.astat{border-radius:12px;padding:18px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.astat .n{font-size:34px;font-weight:800;font-family:Arial}
+.astat .l{font-size:13px;opacity:.92;margin-top:2px}
+.astat.red{background:linear-gradient(135deg,#e1493e,#f0705f)}
+.astat.yellow{background:linear-gradient(135deg,#ef9f13,#f5bd54)}
+.astat.green{background:linear-gradient(135deg,#22a06b,#4cc793)}
+.astat.blue{background:linear-gradient(135deg,#2b6cb0,#5a9be0)}
+/* ===== 报告 ===== */
+.rep-item{display:flex;align-items:center;gap:16px;padding:16px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;transition:.2s;cursor:pointer}
+.rep-item:hover{border-color:var(--blue-l);box-shadow:var(--shadow)}
+.rep-ic{width:46px;height:46px;border-radius:10px;background:#eaf1fb;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.rep-item .info{flex:1}
+.rep-item .info b{font-size:14px;color:var(--navy)}
+.rep-item .info .m{font-size:12px;color:var(--txt2);margin-top:4px}
+.rep-preview{background:#fbfcfe;border:1px dashed var(--line);border-radius:10px;padding:20px;margin-top:8px;font-size:13px;line-height:1.9;color:var(--txt2);display:none}
+.rep-preview.show{display:block}
+.rep-preview h4{color:var(--navy);margin:10px 0 6px}
+/* ===== AI 助手 ===== */
+.ai-fab{position:fixed;right:26px;bottom:26px;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-l));border:none;cursor:pointer;box-shadow:0 6px 22px rgba(201,162,39,.5);font-size:26px;z-index:60;transition:.2s}
+.ai-fab:hover{transform:scale(1.08)}
+.ai-panel{position:fixed;right:26px;bottom:96px;width:380px;max-height:560px;background:#fff;border-radius:16px;box-shadow:0 12px 48px rgba(16,42,80,.28);z-index:60;display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.ai-panel.show{display:flex}
+.ai-phead{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px}
+.ai-phead b{font-size:15px}
+.ai-phead .cls{margin-left:auto;background:none;border:none;color:#fff;font-size:20px;cursor:pointer}
+.ai-pbody{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:#f7f9fc;min-height:220px;max-height:380px}
+.msg{max-width:86%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.7}
+.msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-top-left-radius:3px}
+.msg.me{background:var(--blue);color:#fff;align-self:flex-end;border-top-right-radius:3px}
+.ai-pfoot{padding:12px;border-top:1px solid var(--line);display:flex;gap:8px;background:#fff}
+.ai-pfoot input{flex:1;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-family:inherit;font-size:13px}
+.ai-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px;background:#f7f9fc}
+.chip{font-size:11px;background:#fff;border:1px solid var(--line);color:var(--blue);padding:4px 10px;border-radius:20px;cursor:pointer}
+.chip:hover{background:#eaf2ff}
+/* ===== 模态框 ===== */
+.modal-mask{position:fixed;inset:0;background:rgba(16,32,60,.5);z-index:70;display:none;align-items:center;justify-content:center;backdrop-filter:blur(2px)}
+.modal-mask.show{display:flex}
+.modal{background:#fff;border-radius:16px;width:640px;max-width:92vw;max-height:86vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal-h{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#f4f7fb,#fff)}
+.modal-h b{font-size:16px;color:var(--navy)}
+.modal-h .x{margin-left:auto;background:none;border:none;font-size:24px;color:var(--txt3);cursor:pointer}
+.modal-b{padding:22px 24px;font-size:13px;line-height:1.9}
+.ai-gen{color:var(--txt2)}
+.ai-gen .sec{margin-bottom:14px}
+.ai-gen .sec b{color:var(--navy);display:block;margin-bottom:4px}
+.loading{display:flex;align-items:center;gap:10px;color:var(--blue);padding:20px;justify-content:center}
+.spin{width:20px;height:20px;border:3px solid #d6e4f5;border-top-color:var(--blue);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 26px;border-radius:30px;z-index:90;box-shadow:var(--shadow);display:none;font-size:14px}
+.toast.show{display:block;animation:fade .3s}
+.flex{display:flex;align-items:center;gap:10px}
+.mt{margin-top:16px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--txt2);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.scroll-x{overflow-x:auto}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#c4cfdd;border-radius:8px}
+.kpi-class{margin-top:4px;color:var(--txt3);font-size:10px}
+.indicator-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:10px}
+.indicator-guide>div{padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--shadow)}
+.indicator-guide span{color:var(--blue);font-size:11px;font-weight:700;letter-spacing:1px}
+.indicator-guide b{display:block;margin-top:8px;color:var(--navy);font-size:17px}
+.indicator-guide p{margin-top:7px;color:var(--txt2);font-size:12px;line-height:1.7}
+.class-note{margin:0 2px 16px;color:var(--txt3);font-size:11px;line-height:1.7}
+.timing-tag{display:block;margin-top:6px;color:var(--txt2);font-size:11px}
+.fiction-banner{max-width:1560px;margin:16px auto 0;padding:12px 24px;border:1px solid #e5c65d;border-radius:10px;background:#fff8df;color:#705512;font-size:13px;line-height:1.7}
+.fiction-banner strong{margin-right:10px;color:#8a6500}
+/* ===== 外部情报 ===== */
+.intel-source{display:flex;align-items:flex-start;gap:10px;padding:13px 16px;margin-bottom:16px;border:1px solid #cddcf0;border-radius:10px;background:#f3f7fd;color:var(--txt2);font-size:12px;line-height:1.7}
+.intel-source b{color:var(--navy);white-space:nowrap}
+.intel-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.intel-step{padding:15px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);position:relative}
+.intel-step .n{font-family:Arial;font-size:11px;color:var(--blue);font-weight:700;letter-spacing:1px}
+.intel-step b{display:block;color:var(--navy);font-size:14px;margin:5px 0}
+.intel-step p{font-size:11px;color:var(--txt2);line-height:1.6;padding-right:52px}
+.intel-step .state{position:absolute;right:12px;top:14px}
+.intel-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.intel-stat{background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:11px;padding:14px 16px;box-shadow:var(--shadow)}
+.intel-stat.red{border-top-color:var(--red)}.intel-stat.yellow{border-top-color:var(--yellow)}.intel-stat.green{border-top-color:var(--green)}.intel-stat.gold{border-top-color:var(--gold)}
+.intel-stat .n{font:800 27px Arial;color:var(--navy)}
+.intel-stat .l{font-size:12px;color:var(--txt2);margin-top:4px}
+.intel-brief{font-size:13px;line-height:1.8;color:var(--txt2)}
+.intel-brief .brief-lead{padding:12px 14px;background:#f4f7fb;border-radius:8px;color:var(--navy);margin-bottom:12px}
+.brief-section{padding:10px 0;border-bottom:1px dashed var(--line)}
+.brief-section:last-child{border:none}
+.brief-section b{color:var(--navy)}
+.intel-alert{padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.intel-alert:last-child{border:none}
+.intel-alert:hover .ttl{color:var(--blue)}
+.intel-alert .ttl{font-size:12px;color:var(--navy);font-weight:600;line-height:1.6;margin-top:5px}
+.intel-alert .act{font-size:11px;color:var(--txt2);line-height:1.6;margin-top:4px}
+.intel-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.intel-item{background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.intel-item.red{border-top-color:var(--red)}.intel-item.yellow{border-top-color:var(--yellow)}.intel-item.green{border-top-color:var(--green)}
+.intel-item h4{font-size:14px;line-height:1.6;color:var(--navy);margin:10px 0 7px}
+.intel-item .sum{font-size:12px;color:var(--txt2);line-height:1.7}
+.intel-item .analysis{margin-top:10px;padding:10px 12px;background:#f6f8fb;border-radius:8px;font-size:12px;line-height:1.7;color:var(--txt2)}
+.intel-item .analysis b{color:var(--navy)}
+.intel-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--txt3)}
+.intel-foot{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+.intel-foot .push{margin-left:auto}
+.empty-state{grid-column:1/-1;padding:36px;text-align:center;color:var(--txt3);background:#fff;border:1px dashed var(--line);border-radius:12px}
+/* ===== 移动端适配 ===== */
+@media (max-width:1100px){
+  .topbar{position:relative}
+  .topbar-in{height:auto;min-height:64px;flex-wrap:wrap;gap:10px 16px;padding-block:12px}
+  .nav{order:3;width:100%;margin-left:0;overflow-x:auto;padding-bottom:4px}
+  .nav button{flex:0 0 auto;padding:9px 13px}
+  .top-right{margin-left:auto}
+  .kpi-row{grid-template-columns:repeat(3,1fr)}
+  .wrap .grid{grid-template-columns:1fr!important}
+  #initStat{grid-template-columns:repeat(2,1fr)!important}
+  .intel-stats{grid-template-columns:repeat(3,1fr)}
+  .intel-list{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .topbar-in{padding-inline:14px}
+  .logo-txt b{font-size:17px}
+  .top-right{width:100%;margin-left:0;justify-content:space-between;gap:8px}
+  .date-tag{display:none}
+  .fiction-banner{margin:12px 12px 0;padding:10px 14px;font-size:12px}
+  .wrap{padding:16px 12px 44px}
+  .kpi-row{grid-template-columns:repeat(2,1fr);gap:10px}
+  .kpi{padding:13px}
+  .kpi .val{font-size:22px}
+  .indicator-guide{grid-template-columns:1fr;gap:10px}
+  .alert-stat{grid-template-columns:repeat(2,1fr);gap:10px}
+  #initStat{grid-template-columns:repeat(2,1fr)!important}
+  .init-item{flex-wrap:wrap;gap:9px}
+  .init-item .nm{flex-basis:100%}
+  .init-item .gantt{min-width:150px}
+  .rep-item{align-items:flex-start;flex-wrap:wrap;gap:10px}
+  .rep-item .info{min-width:calc(100% - 60px)}
+  .ai-fab{right:16px;bottom:16px;width:52px;height:52px}
+  .ai-panel{right:12px;bottom:78px;width:calc(100vw - 24px);max-height:70vh}
+  .toast{top:16px;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+  .intel-source{display:block}
+  .intel-source b{display:block;margin-bottom:4px}
+  .intel-flow{grid-template-columns:repeat(2,1fr);gap:8px}
+  .intel-step{padding:12px}
+  .intel-step p{padding-right:0}
+  .intel-step .state{position:static;display:inline-block;margin-top:6px}
+  .intel-stats{grid-template-columns:repeat(2,1fr);gap:9px}
+  .intel-stat{padding:12px}
+  .intel-item{padding:14px}
+  .intel-foot .push{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<div class="topbar"><div class="topbar-in">
+  <div class="logo">
+    <div class="logo-mark"><img src="../assets/logo.png" alt="行略"></div>
+    <div class="logo-txt"><b>战略鹰眼</b><span>STRATEGY HAWK</span></div>
+  </div>
+  <nav class="nav">
+    <button data-page="dashboard" class="active">战略驾驶舱</button>
+    <button data-page="indicators">指标监控</button>
+    <button data-page="initiatives">举措监控</button>
+    <button data-page="intel">外部情报</button>
+    <button data-page="alerts">预警中心</button>
+    <button data-page="reports">报告中心</button>
+  </nav>
+  <div class="top-right">
+    <span class="ai-badge">✦ AI 交互演示</span>
+    <select class="ent-select" id="entSelect" aria-label="选择虚构案例">
+      <option value="caseA">案例1（虚构）</option>
+      <option value="caseB">案例2（虚构）</option>
+    </select>
+    <span class="date-tag" id="dateTag"></span>
+  </div>
+</div></div>
+
+<div class="fiction-banner" role="note"><strong>新编虚构数据</strong>本演示中的企业、指标数值、趋势、举措、外部情报、预警、问答与报告均重新编写，仅用于说明产品功能，不对应任何真实企业、政策或项目。</div>
+
+<div class="wrap">
+
+<!-- ========== 页面1：驾驶舱 ========== -->
+<section class="page active" id="page-dashboard">
+  <div class="page-head">
+    <div><h2>战略驾驶舱</h2><div class="sub">规划执行全景 · 一利五率 · 战略举措 · 分级预警（新编虚构数据）</div></div>
+    <div class="legend"><span><i style="background:var(--green)"></i>绿灯 达标</span><span><i style="background:var(--yellow)"></i>黄灯 关注</span><span><i style="background:var(--red)"></i>红灯 滞后</span></div>
+  </div>
+  <div class="kpi-row" id="kpiRow"></div>
+  <div class="grid" style="grid-template-columns:1.6fr 1fr">
+    <div class="card"><h3><span class="dot"></span>核心指标趋势与预测演示<span class="tag gold" style="margin-left:auto">虚构趋势</span></h3><div id="mainTrend" class="chart"></div></div>
+    <div class="card"><h3><span class="dot"></span>战略举措总体进度</h3><div id="initGauge" class="chart"></div></div>
+  </div>
+  <div class="grid mt" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="card"><h3><span class="dot"></span>经营全链条关键指标</h3><div id="rateBar" class="chart chart-sm"></div></div>
+    <div class="card"><h3><span class="dot"></span>预警分布</h3><div id="alertPie" class="chart chart-sm"></div></div>
+    <div class="card">
+      <h3><span class="dot"></span>外部情报速览<span class="tag gold" style="margin-left:auto">自动生成</span></h3>
+      <div id="intelList" style="display:flex;flex-direction:column;gap:12px;max-height:230px;overflow:auto"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 页面2：指标监控 ========== -->
+<section class="page" id="page-indicators">
+  <div class="page-head"><div><h2>战略指标监控</h2><div class="sub">七类经营监控 · 先行／同步／滞后指标 · 业绩拓展 · 外部情报联动 · 红黄绿灯预警</div></div>
+  <button class="btn gold" onclick="aiBatchAttribute()">✦ AI 归因演示</button></div>
+  <div class="indicator-guide">
+    <div><span>01 · 先行指标</span><b>看未来业绩储备</b><p>有效商机、中标率、订单覆盖月数、客户复购、研发投入</p></div>
+    <div><span>02 · 同步指标</span><b>看当期经营兑现</b><p>营业收入、交付达成、毛利率、费用率、资产与存货周转</p></div>
+    <div><span>03 · 滞后指标</span><b>看最终经营结果</b><p>利润、现金流、净资产收益率、两金占用、资本结构</p></div>
+  </div>
+  <p class="class-note">分类参考宏观经济指标的先行、同步、滞后思路，并结合企业经营监控需要设置，不属于国家统一的企业指标标准。</p>
+  <div class="card">
+    <div class="filters">
+      <label>主要监控类型</label><select id="fMonitor"><option value="">全部</option><option>市场拓展</option><option>收入与产出</option><option>盈利质量</option><option>现金与营运</option><option>运营与效率</option><option>创新与成长</option><option>资本与风险</option></select>
+      <label>指标属性</label><select id="fTiming"><option value="">全部</option><option>先行指标</option><option>同步指标</option><option>滞后指标</option></select>
+      <label>预警状态</label><select id="fLamp"><option value="">全部</option><option value="red">红灯</option><option value="yellow">黄灯</option><option value="green">绿灯</option></select>
+      <label>周期</label><select><option>2026年（年度）</option><option>2026 Q2</option><option>2026 Q1</option></select>
+      <button class="btn ghost sm" onclick="renderIndTable()">查询</button>
+    </div>
+    <div class="scroll-x"><table id="indTable"><thead><tr>
+      <th>编码</th><th>指标名称</th><th>主要监控类型 / 属性</th><th>年度目标</th><th>实际完成</th><th>完成率</th><th>同比</th><th>预警</th><th>操作</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="card mt"><h3><span class="dot"></span><span id="trendTitle">指标趋势分析</span><span class="tag gold" style="margin-left:auto">含预测演示</span></h3><div id="indTrend" class="chart"></div></div>
+</section>
+
+<!-- ========== 页面3：举措监控 ========== -->
+<section class="page" id="page-initiatives">
+  <div class="page-head"><div><h2>战略举措监控</h2><div class="sub">战略举措 → 里程碑 → 任务分解 · 进度跟踪 · 滞后预警（对齐十五五规划关键举措）</div></div>
+  <button class="btn ghost" onclick="toast('功能演示：正式版本可按权限导出评估表')">导出评估表</button></div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px" id="initStat"></div>
+  <div class="card"><h3><span class="dot"></span>八大类战略举措执行监控</h3><div id="initTree"></div></div>
+</section>
+
+<!-- ========== 页面4：外部情报 ========== -->
+<section class="page" id="page-intel">
+  <div class="page-head">
+    <div><h2>外部情报与预警</h2><div class="sub">政策监管 · 宏观环境 · 行业动态 · 标杆动态 · 自动抓取、快报、分析与分级预警</div></div>
+    <button class="btn gold" id="intelRefreshBtn" onclick="loadExternalIntel(true)">立即刷新并分析</button>
+  </div>
+  <div class="intel-source"><b>自动抓取说明</b><span id="intelNotice">当前静态演示通过 HTTP 自动抓取随站发布的新编虚构 JSON 情报源，每 60 秒自动刷新；不代表正在访问真实外部网站。真实互联网持续抓取需另行配置后端或定时采集服务。</span></div>
+  <div class="intel-flow">
+    <div class="intel-step"><span class="n">01 · COLLECT</span><b>自动抓取情报源</b><p>拉取随站 JSON，校验条目并记录读取时间</p><span class="tag gray state" id="intelFetchState">等待读取</span></div>
+    <div class="intel-step"><span class="n">02 · GENERATE</span><b>自动生成快报</b><p>按类别、相关度和信号自动汇总重点变化</p><span class="tag gray state" id="intelBriefState">等待生成</span></div>
+    <div class="intel-step"><span class="n">03 · ANALYZE</span><b>自动关联分析</b><p>联动内部指标灯色，计算综合关注优先级</p><span class="tag gray state" id="intelAnalyzeState">等待分析</span></div>
+    <div class="intel-step"><span class="n">04 · ALERT</span><b>自动分级预警</b><p>风险与高相关关注事项自动进入预警中心</p><span class="tag gray state" id="intelAlertState">等待预警</span></div>
+  </div>
+  <div class="flex" style="justify-content:space-between;flex-wrap:wrap;margin:-4px 2px 14px;font-size:11px;color:var(--txt3)"><span id="intelLastUpdate">尚未读取情报源</span><span>自动刷新周期：60 秒 · 切换案例后自动重新关联</span></div>
+  <div class="intel-stats" id="intelStats"></div>
+  <div class="grid" style="grid-template-columns:1.12fr .88fr">
+    <div class="card"><h3><span class="dot"></span>外部情报自动快报<span class="tag gold" style="margin-left:auto" id="intelBriefTime">待生成</span></h3><div class="intel-brief" id="intelBrief"><div class="empty-state">正在等待情报源读取…</div></div></div>
+    <div class="card"><h3><span class="dot"></span>自动生成外部预警<span class="tag red" style="margin-left:auto" id="intelAlertCount">0 项</span></h3><div id="intelAlerts"><div class="empty-state">预警将在自动分析后生成</div></div></div>
+  </div>
+  <div class="card mt">
+    <h3><span class="dot"></span>外部情报库与逐条分析<span class="tag blue" style="margin-left:auto" id="intelResultCount">0 条</span></h3>
+    <div class="filters">
+      <label>情报类别</label><select id="fIntelType" onchange="renderExternalIntelList()"><option value="">全部类别</option><option>政策监管</option><option>宏观环境</option><option>行业动态</option><option>标杆动态</option></select>
+      <label>外部信号</label><select id="fIntelSignal" onchange="renderExternalIntelList()"><option value="">全部信号</option><option>风险</option><option>机会</option><option>关注</option></select>
+      <label>处理结果</label><select id="fIntelAlert" onchange="renderExternalIntelList()"><option value="">全部结果</option><option value="red">红色预警</option><option value="yellow">黄色预警</option><option value="track">持续跟踪</option></select>
+      <button class="btn ghost sm" onclick="resetIntelFilters()">重置筛选</button>
+    </div>
+    <div class="intel-list" id="externalIntelList"><div class="empty-state">正在自动读取情报源…</div></div>
+  </div>
+  <div class="card mt"><h3><span class="dot"></span>自动分析与预警规则</h3><p style="font-size:12px;color:var(--txt2);line-height:1.9">系统按情报相关度和关联指标状态计算综合优先级：关联指标红灯加 5 分、黄灯加 2 分，最高 99 分。风险情报综合优先级达到 90 自动生成红色预警，其余风险自动生成黄色预警；相关度达到 88 的“关注”情报自动生成黄色预警；机会及其他事项进入持续跟踪。规则结果仅用于演示，需人工核实后处置。</p></div>
+</section>
+
+<!-- ========== 页面5：预警中心 ========== -->
+<section class="page" id="page-alerts">
+  <div class="page-head"><div><h2>预警中心</h2><div class="sub">内部指标 · 战略举措 · 外部情报 · 自动分级预警与闭环跟踪（预警→归因→纠偏→验证→关闭）</div></div>
+  <button class="btn gold" onclick="aiBatchAttribute()">✦ AI 批量归因演示</button></div>
+  <div class="alert-stat" id="alertStat"></div>
+  <div class="card"><h3><span class="dot"></span>预警清单与处置跟踪</h3>
+    <div class="scroll-x"><table id="alertTable"><thead><tr>
+      <th>预警对象</th><th>类型</th><th>灯色</th><th>等级</th><th>触发时间</th><th>责任部门</th><th>当前值/目标</th><th>处置状态</th><th>操作</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<!-- ========== 页面6：报告中心 ========== -->
+<section class="page" id="page-reports">
+  <div class="page-head"><div><h2>评估报告中心</h2><div class="sub">报告结构 · 内容预览 · 导出交互演示（全部为新编虚构内容）</div></div>
+  <button class="btn gold" onclick="aiGenReport()">✦ AI 报告生成演示</button></div>
+  <div id="reportList"></div>
+  <div class="rep-preview" id="repPreview"></div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- AI 助手 -->
+<button class="ai-fab" id="aiFab" title="AI 战略问答">✦</button>
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-phead"><span style="font-size:20px">✦</span><b>战略鹰眼 AI 助手</b><span class="tag gold" style="font-size:10px">虚构问答演示</span><button class="cls" onclick="toggleAI(false)">×</button></div>
+  <div class="ai-pbody" id="aiBody">
+    <div class="msg bot">您好，当前为基于新编虚构数据的前端交互演示，不连接真实企业知识库。您可以体验指标、举措、外部情报、预警与归因等问答方式。</div>
+  </div>
+  <div class="ai-chips">
+    <span class="chip" onclick="askAI('利润总额完成率是多少？')">利润总额完成率</span>
+    <span class="chip" onclick="askAI('哪些举措滞后了？')">滞后举措</span>
+    <span class="chip" onclick="askAI('研发投入目标是多少？')">研发投入目标</span>
+    <span class="chip" onclick="askAI('两金占比为什么亮红灯？')">两金红灯归因</span>
+    <span class="chip" onclick="askAI('商机储备和中标率怎么样？')">商机与中标率</span>
+    <span class="chip" onclick="askAI('有哪些外部风险需要关注？')">外部风险预警</span>
+  </div>
+  <div class="ai-pfoot"><input id="aiInput" placeholder="输入问题，如：营业收入完成率？"><button class="btn gold" onclick="askAI()">发送</button></div>
+</div>
+
+<!-- AI 归因模态框 -->
+<div class="modal-mask" id="modalMask"><div class="modal">
+  <div class="modal-h"><span class="ai-badge">✦ AI 偏差归因</span><b id="modalTitle">指标归因分析</b><button class="x" onclick="closeModal()">×</button></div>
+  <div class="modal-b" id="modalBody"></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/echarts.min.js"></script>
+<script>
+/* ================== 示例数据 ================== */
+const MONTHS=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+function lampOf(rate,dir){ // 演示阈值：仅用于展示灯色规则
+  if(dir==='down'){return rate<=100?'green':rate<=105?'yellow':'red';}
+  return rate>=95?'green':rate>=85?'yellow':'red';
+}
+const MONITOR_CLASS={
+  'ZH-01':['盈利质量','滞后指标'],'ZH-02':['现金与营运','同步指标'],'ZH-03':['资本与风险','滞后指标'],
+  'ZH-04':['盈利质量','滞后指标'],'ZH-05':['创新与成长','先行指标'],'ZH-06':['运营与效率','滞后指标'],
+  'QY-01':['市场拓展','先行指标'],'QY-02':['收入与产出','同步指标'],'QY-03':['盈利质量','滞后指标'],
+  'QY-04':['运营与效率','同步指标'],'FX-01':['现金与营运','滞后指标'],'CX-01':['创新与成长','滞后指标'],
+  'QS-01':['市场拓展','先行指标'],'QS-02':['市场拓展','先行指标'],'QS-03':['市场拓展','先行指标'],
+  'QS-04':['市场拓展','先行指标'],'SC-01':['收入与产出','同步指标'],'SC-02':['收入与产出','同步指标'],
+  'CB-01':['盈利质量','同步指标'],'CB-02':['盈利质量','同步指标'],'XJ-01':['现金与营运','滞后指标'],
+  'YY-01':['运营与效率','同步指标'],'YY-02':['运营与效率','同步指标'],'LR-01':['盈利质量','滞后指标'],
+  'ZB-01':['资本与风险','滞后指标']
+};
+function mkInd(code,name,cat,unit,target,actual,yoy,dir,sector,trend){
+  const rate=+(actual/target*100).toFixed(1);
+  const classification=MONITOR_CLASS[code];
+  return {code,name,cat,unit,target,actual,yoy,dir:dir||'up',sector:sector||'智能制造',rate,lamp:lampOf(rate,dir||'up'),trend,monitor:classification[0],timing:classification[1]};
+}
+const BASE={
+  indicators:[
+    mkInd('ZH-01','利润总额','一利五率','万元',9200,8086,6.4,'up','智能制造',[500,530,560,590,620,650,680,710,740,780,820,906]),
+    mkInd('ZH-02','营业收现率','一利五率','%',95,93.1,1.6,'up','现代服务',[92.4,92.8,93.2,92.9,93.5,93.8,93.4,93.7,94.0,93.6,93.3,93.1]),
+    mkInd('ZH-03','资产负债率','一利五率','%',68,66.8,-0.9,'down','园区运营',[68.9,68.7,68.4,68.1,67.9,67.6,67.8,67.4,67.1,67.0,66.9,66.8]),
+    mkInd('ZH-04','净资产收益率','一利五率','%',11.5,11.9,2.2,'up','现代服务',[0.8,1.7,2.8,3.8,4.9,6.0,7.1,8.2,9.3,10.4,11.2,11.9]),
+    mkInd('ZH-05','研发经费投入强度','一利五率','%',4.2,4.05,8.6,'up','新兴产业',[0.3,0.6,1.0,1.3,1.7,2.1,2.5,2.9,3.3,3.7,3.9,4.05]),
+    mkInd('ZH-06','全员劳动生产率','一利五率','万元/人',56,52.4,4.7,'up','智能制造',[3.8,7.9,12.1,16.4,20.7,25.0,29.5,34.0,38.7,43.4,47.9,52.4]),
+    mkInd('QY-01','新签合同额','规模类','万元',480000,445200,7.5,'up','园区运营',[24000,26000,29000,31000,34000,36000,38000,40000,42000,44000,46000,46000]),
+    mkInd('QY-02','营业收入','规模类','万元',420000,407400,9.8,'up','现代服务',[28000,29500,31000,32000,33000,34000,35000,35500,36000,37000,37500,38900]),
+    mkInd('QY-03','营收利润率','效益类','%',3.2,2.72,-0.3,'up','智能制造',[2.95,3.0,3.05,2.98,2.92,2.88,2.85,2.8,2.78,2.75,2.73,2.72]),
+    mkInd('QY-04','集中采购率','效益类','%',90,82.4,2.6,'up','园区运营',[72,73,74,75,76,77,78,79,80,81,81.8,82.4]),
+    mkInd('FX-01','两金占营收比重','风险类','%',32,35.6,1.4,'down','现代服务',[31.4,31.7,32.0,32.4,32.9,33.2,33.8,34.1,34.6,35.0,35.3,35.6]),
+    mkInd('CX-01','专利授权数','创新类','项',42,48,12.0,'up','新兴产业',[2,3,5,7,10,13,17,21,26,32,39,48]),
+    mkInd('QS-01','有效商机储备额','规模类','万元',600000,552000,10.6,'up','现代服务',[468000,482000,495000,510000,526000,539000,547000,558000,566000,560000,556000,552000]),
+    mkInd('QS-02','中标率','效益类','%',32,29.5,1.8,'up','现代服务',[27.8,28.1,28.5,28.9,29.2,29.0,29.4,29.7,29.3,29.6,29.4,29.5]),
+    mkInd('QS-03','在手订单覆盖月数','规模类','月',12,10.8,0.6,'up','园区运营',[9.2,9.4,9.7,9.8,10.0,10.2,10.4,10.3,10.5,10.6,10.7,10.8]),
+    mkInd('QS-04','重点客户复购率','效益类','%',65,62,3.2,'up','现代服务',[54,55,56,57,58,58.5,59,59.5,60,60.8,61.4,62]),
+    mkInd('SC-01','交付计划达成率','规模类','%',96,94.8,1.1,'up','智能制造',[91.5,92,92.6,93,93.4,93.8,94,94.1,94.3,94.5,94.6,94.8]),
+    mkInd('SC-02','新业务收入占比','结构类','%',18,16.2,2.4,'up','新兴产业',[10.5,11.0,11.6,12.2,12.8,13.3,13.9,14.4,15.0,15.4,15.8,16.2]),
+    mkInd('CB-01','毛利率','效益类','%',22,21.4,0.7,'up','智能制造',[20.2,20.4,20.5,20.7,20.8,21.0,20.9,21.1,21.2,21.3,21.35,21.4]),
+    mkInd('CB-02','期间费用率','效益类','%',12.5,13.1,0.4,'down','现代服务',[11.8,11.9,12.0,12.2,12.4,12.6,12.7,12.8,12.9,13.0,13.05,13.1]),
+    mkInd('XJ-01','经营活动现金流净额','风险类','万元',5200,4380,5.2,'up','现代服务',[180,220,260,300,340,360,380,400,420,460,500,560]),
+    mkInd('YY-01','总资产周转率','效益类','次',0.70,0.68,3.0,'up','园区运营',[0.55,0.56,0.57,0.58,0.60,0.61,0.62,0.63,0.64,0.65,0.67,0.68]),
+    mkInd('YY-02','存货周转天数','效益类','天',105,115,6.0,'down','园区运营',[101,102,103,104,106,107,108,110,111,112,114,115]),
+    mkInd('LR-01','销售净利率','效益类','%',6.0,6.35,0.5,'up','现代服务',[5.4,5.5,5.55,5.6,5.7,5.75,5.85,5.95,6.05,6.15,6.25,6.35]),
+    mkInd('ZB-01','权益乘数','风险类','倍',2.74,2.75,0.03,'down','园区运营',[2.66,2.67,2.68,2.69,2.70,2.70,2.71,2.72,2.73,2.74,2.74,2.75])
+  ],
+  initiatives:[
+    {cat:'市场与客户服务',items:[
+      {name:'建立重点客户分层服务机制',ms:'2026Q2 完成客户分层标准',prog:100,dept:'市场运营部',start:0,end:25,status:'done'},
+      {name:'完善区域协同营销机制',ms:'2026Q4 建成3个协同工作站',prog:58,dept:'市场运营部',start:0,end:55,status:'doing'},
+      {name:'建立客户续约与回访机制',ms:'2026Q3 重点客户回访覆盖率≥90%',prog:46,dept:'客户服务部',start:10,end:65,status:'lag'}]},
+    {cat:'组织与人才',items:[
+      {name:'优化跨部门项目制协同',ms:'2026Q2 发布项目制协同指引',prog:88,dept:'组织发展部',start:0,end:35,status:'doing'},
+      {name:'建立核心岗位人才梯队',ms:'2027Q4 完成关键岗位继任计划',prog:32,dept:'组织发展部',start:10,end:90,status:'doing'},
+      {name:'完善绩效反馈与改进机制',ms:'2026Q4 覆盖各业务单元',prog:64,dept:'绩效管理部',start:20,end:60,status:'doing'}]},
+    {cat:'运营与交付',items:[
+      {name:'建立重点项目启动评审',ms:'2026Q2 新项目评审全覆盖',prog:100,dept:'运营管理部',start:0,end:40,status:'done'},
+      {name:'推行交付节点复盘',ms:'2026Q4 形成季度复盘机制',prog:72,dept:'运营管理部',start:10,end:70,status:'doing'}]},
+    {cat:'资源与采购',items:[
+      {name:'完善供应商分级管理',ms:'2027Q2 核心供应商建档率≥95%',prog:68,dept:'资源协同部',start:0,end:80,status:'doing'},
+      {name:'实施库存结构优化',ms:'2026Q4 低效库存压降5%',prog:38,dept:'计划财务部',start:0,end:85,status:'lag'}]},
+    {cat:'技术与数字化',items:[
+      {name:'建设研发项目分级机制',ms:'2026Q4 重点项目全覆盖',prog:76,dept:'技术管理部',start:0,end:75,status:'doing'},
+      {name:'推进经营数据标准治理',ms:'2027Q2 核心数据字典发布',prog:52,dept:'数字化中心',start:5,end:90,status:'doing'}]},
+    {cat:'资金与预算',items:[
+      {name:'完善滚动资金预测',ms:'2026Q3 月度预测覆盖主要业务',prog:74,dept:'计划财务部',start:0,end:60,status:'doing'},
+      {name:'强化预算执行偏差复盘',ms:'2026Q4 建立季度复盘清单',prog:62,dept:'预算管理部',start:15,end:75,status:'doing'}]},
+    {cat:'风险与合规',items:[
+      {name:'更新重点业务风险清单',ms:'2026Q2 完成风险清单评审',prog:92,dept:'风险管理部',start:0,end:35,status:'doing'},
+      {name:'开展合同履约专项检查',ms:'2026Q4 完成重点项目检查',prog:56,dept:'合规管理部',start:20,end:70,status:'doing'}]},
+    {cat:'品牌与组织文化',items:[
+      {name:'建立品牌内容审核机制',ms:'2026Q3 发布品牌内容管理规范',prog:70,dept:'品牌管理部',start:0,end:60,status:'doing'},
+      {name:'推进跨单元经验共享',ms:'2026Q4 形成内部案例课程',prog:44,dept:'组织发展部',start:15,end:85,status:'doing'}]}
+  ],
+  intel:[
+    {t:'提醒',c:'月末前完成指标口径复核，确保目标值与实际值来源一致。',time:'新编示例'},
+    {t:'进度',c:'对进度滞后的举措补充责任人与下一节点，便于持续跟踪。',time:'新编示例'},
+    {t:'风险',c:'示例企业现金回收相关指标需要核实业务原因，不形成真实风险结论。',time:'新编示例'},
+    {t:'复盘',c:'将跨部门事项纳入专题复盘，记录决策、责任与完成情况。',time:'新编示例'}
+  ],
+  reports:[
+    {name:'2026年度战略执行报告（虚构示例）',type:'年度报告',gen:'AI 功能演示 · 人工复核',status:'待完善',ddl:'示例周期',icon:'报'},
+    {name:'2026年第三季度战略复盘简报（虚构示例）',type:'季度简报',gen:'AI 功能演示',status:'示例归档',ddl:'示例周期',icon:'简'},
+    {name:'规划中期评估报告（虚构模板）',type:'中期评估',gen:'AI 功能演示 · 人工复核',status:'未启用',ddl:'模板',icon:'中'},
+    {name:'规划总结评估报告（虚构模板）',type:'总结评估',gen:'AI 功能演示 · 人工复核',status:'未启用',ddl:'模板',icon:'总'}
+  ]
+};
+// 第二个虚构案例使用独立系数，所有结果仍为前端模拟数据
+function clone(o){return JSON.parse(JSON.stringify(o));}
+const ENT2=clone(BASE);
+const CASE_B_FACTORS=[1.04,0.985,1.012,0.96,1.06,1.03,0.97,1.025,1.08,0.94,0.96,0.92,1.08,1.03,0.95,1.02,0.98,1.12,0.97,0.95,1.06,1.04,0.93,0.98,1.01];
+ENT2.indicators.forEach((d,i)=>{const f=CASE_B_FACTORS[i];d.actual=+(d.actual*f).toFixed(2);d.trend=d.trend.map(v=>+(v*f).toFixed(2));d.rate=+(d.actual/d.target*100).toFixed(1);d.lamp=lampOf(d.rate,d.dir);});
+ENT2.intel=[
+  {t:'提醒',c:'案例2用于演示另一组虚构指标及灯色变化，不对应任何企业。',time:'新编示例'},
+  {t:'进度',c:'对跨部门举措建立统一里程碑口径，减少重复填报。',time:'新编示例'},
+  {t:'风险',c:'示例规则触发后，应由管理人员核实事实再决定处置方式。',time:'新编示例'},
+  {t:'复盘',c:'将改进动作纳入下一周期计划，形成持续跟踪记录。',time:'新编示例'}
+];
+const ENTS={caseA:{name:'案例1（虚构）',data:BASE},caseB:{name:'案例2（虚构）',data:ENT2}};
+let CUR='caseA';
+function D(){return ENTS[CUR].data;}
+
+/* ================== 工具 ================== */
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+const lampTag=l=>l==='red'?'<span class="tag red">红灯</span>':l==='yellow'?'<span class="tag yellow">黄灯</span>':'<span class="tag green">绿灯</span>';
+const lampDot=l=>`<span class="lamp ${l}"></span>`;
+const rateCls=(r,dir='up')=>dir==='down'?(r<=100?'green':r<=105?'yellow':'red'):(r>=95?'green':r>=85?'yellow':'red');
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2400);}
+let charts={};
+function mkChart(id){const el=document.getElementById(id);if(!el)return null;if(charts[id]){charts[id].dispose();}const c=echarts.init(el);charts[id]=c;return c;}
+
+/* ================== 驾驶舱 ================== */
+function renderKPI(){
+  const codes=['QS-01','QY-01','QY-02','ZH-01','XJ-01','ZH-04'];
+  const list=codes.map(code=>D().indicators.find(d=>d.code===code)).filter(Boolean);
+  $('#kpiRow').innerHTML=list.map(d=>`
+    <div class="kpi ${d.lamp}" onclick="gotoInd('${d.code}')">
+      <div class="nm"><span>${d.name}</span>${lampDot(d.lamp)}</div>
+      <div class="kpi-class">${d.monitor} · ${d.timing}</div>
+      <div class="val">${d.actual}<small>${d.unit}</small></div>
+      <div class="meta"><span>目标 ${d.target}${d.unit}</span><span class="rate ${rateCls(d.rate,d.dir)}">${d.rate}%</span></div>
+    </div>`).join('');
+}
+function renderMainTrend(){
+  const c=mkChart('mainTrend');if(!c)return;
+  const rev=D().indicators.find(d=>d.code==='QY-02');
+  const act=rev.trend;const tgt=rev.trend.map((_,i)=>+(rev.target/12).toFixed(0));
+  const fc=act.map((v,i)=>i<8?null:+(v*1.03).toFixed(0));
+  c.setOption({
+    tooltip:{trigger:'axis'},grid:{left:60,right:20,top:40,bottom:30},
+    legend:{data:['实际营业收入','年度目标(月均)','AI预测'],textStyle:{color:'#5a6b85'}},
+    xAxis:{type:'category',data:MONTHS,axisLine:{lineStyle:{color:'#c4cfdd'}}},
+    yAxis:{type:'value',name:'万元',splitLine:{lineStyle:{color:'#eef2f7'}}},
+    series:[
+      {name:'实际营业收入',type:'line',smooth:true,data:act,lineStyle:{width:3,color:'#2b6cb0'},itemStyle:{color:'#2b6cb0'},areaStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:'rgba(43,108,176,.25)'},{offset:1,color:'rgba(43,108,176,0)'}]}}},
+      {name:'年度目标(月均)',type:'line',data:tgt,lineStyle:{type:'dashed',color:'#c9a227'},itemStyle:{color:'#c9a227'},symbol:'none'},
+      {name:'AI预测',type:'line',smooth:true,data:fc,lineStyle:{type:'dotted',width:3,color:'#e1493e'},itemStyle:{color:'#e1493e'}}
+    ]
+  });
+}
+function renderGauge(){
+  const c=mkChart('initGauge');if(!c)return;
+  let tot=0,n=0,lag=0;D().initiatives.forEach(g=>g.items.forEach(it=>{tot+=it.prog;n++;if(it.status==='lag')lag++;}));
+  const avg=Math.round(tot/n);
+  c.setOption({series:[{type:'gauge',startAngle:210,endAngle:-30,min:0,max:100,radius:'95%',center:['50%','60%'],
+    progress:{show:true,width:16,itemStyle:{color:{type:'linear',x:0,y:0,x2:1,y2:0,colorStops:[{offset:0,color:'#c9a227'},{offset:1,color:'#2b6cb0'}]}}},
+    axisLine:{lineStyle:{width:16,color:[[1,'#eef2f7']]}},axisTick:{show:false},splitLine:{show:false},axisLabel:{show:false},pointer:{show:false},anchor:{show:false},
+    detail:{valueAnimation:true,fontSize:40,color:'#16305e',offsetCenter:[0,'-5%'],formatter:'{value}%'},
+    title:{show:true,offsetCenter:[0,'25%'],fontSize:13,color:'#5a6b85'},
+    data:[{value:avg,name:'举措平均完成率\n（滞后 '+lag+' 项）'}]}]});
+}
+function renderRateBar(){
+  const c=mkChart('rateBar');if(!c)return;
+  const codes=['QS-01','QS-02','QY-01','QY-02','SC-01','CB-01','XJ-01','ZH-04'];
+  const list=codes.map(code=>D().indicators.find(d=>d.code===code)).filter(Boolean);
+  c.setOption({tooltip:{},grid:{left:110,right:40,top:10,bottom:20},
+    xAxis:{type:'value',max:130,splitLine:{lineStyle:{color:'#eef2f7'}}},
+    yAxis:{type:'category',inverse:true,data:list.map(d=>d.name),axisLabel:{color:'#5a6b85',fontSize:11},axisLine:{show:false},axisTick:{show:false}},
+    series:[{type:'bar',data:list.map(d=>({value:d.rate,itemStyle:{color:d.lamp==='red'?'#e1493e':d.lamp==='yellow'?'#ef9f13':'#22a06b',borderRadius:[0,6,6,0]}})),barWidth:14,
+      label:{show:true,position:'right',formatter:'{c}%',color:'#5a6b85',fontSize:11}}]});
+}
+function renderAlertPie(){
+  const c=mkChart('alertPie');if(!c)return;
+  const a=countAlerts();
+  c.setOption({tooltip:{trigger:'item'},legend:{bottom:0,textStyle:{color:'#5a6b85',fontSize:11}},
+    series:[{type:'pie',radius:['45%','72%'],center:['50%','45%'],avoidLabelOverlap:false,
+      itemStyle:{borderRadius:6,borderColor:'#fff',borderWidth:2},label:{show:false},
+      data:[{value:a.red,name:'红灯',itemStyle:{color:'#e1493e'}},{value:a.yellow,name:'黄灯',itemStyle:{color:'#ef9f13'}},{value:a.green,name:'绿灯',itemStyle:{color:'#22a06b'}}]}]});
+}
+function renderIntel(){
+  const box=$('#intelList');
+  if(EXTERNAL_INTEL.error){box.innerHTML='<div style="color:var(--red);font-size:12px">情报源读取失败：'+EXTERNAL_INTEL.error+'</div>';return;}
+  if(!EXTERNAL_INTEL.loaded){box.innerHTML='<div style="color:var(--txt3);font-size:12px">正在自动读取随站虚构情报源…</div>';return;}
+  const cmap={政策监管:'#2b6cb0',宏观环境:'#c9a227',行业动态:'#22a06b',标杆动态:'#7a5af8'};
+  box.innerHTML=intelItems().slice(0,4).map(i=>`
+    <div style="border-left:3px solid ${cmap[i.type]||'#2b6cb0'};padding-left:10px;cursor:pointer" onclick="showIntelDetail('${i.id}')">
+      <div class="flex" style="gap:6px;flex-wrap:wrap"><span class="tag ${i.signal==='风险'?'red':i.signal==='机会'?'green':'yellow'}">${i.type} · ${i.signal}</span><span style="font-size:11px;color:var(--txt3)">优先级 ${i.priority}</span></div>
+      <div style="font-size:12px;color:var(--navy);font-weight:600;line-height:1.6;margin-top:4px">${i.title}</div>
+      <div style="font-size:11px;color:var(--txt2);line-height:1.6;margin-top:3px">${i.action}</div>
+    </div>`).join('');
+}
+
+/* ================== 外部情报自动处理 ================== */
+const INTEL_TYPES=['政策监管','宏观环境','行业动态','标杆动态'];
+const EXTERNAL_INTEL={items:[],notice:'',loaded:false,loading:false,lastUpdated:null,error:''};
+function intelItems(){
+  return EXTERNAL_INTEL.items.map(item=>{
+    const indicator=D().indicators.find(d=>d.code===item.related)||null;
+    const correction=indicator?(indicator.lamp==='red'?5:indicator.lamp==='yellow'?2:0):0;
+    const priority=Math.min(99,item.relevance+correction);
+    const autoAlert=item.signal==='风险'||(item.signal==='关注'&&item.relevance>=88);
+    const lamp=autoAlert?(item.signal==='风险'&&priority>=90?'red':'yellow'):'green';
+    return {...item,indicator,priority,autoAlert,lamp};
+  }).sort((a,b)=>b.priority-a.priority||b.date.localeCompare(a.date));
+}
+function externalAlerts(){return intelItems().filter(i=>i.autoAlert);}
+function setIntelState(id,text,cls){const el=$('#'+id);el.textContent=text;el.className='tag '+cls+' state';}
+function intelTime(){return EXTERNAL_INTEL.lastUpdated?EXTERNAL_INTEL.lastUpdated.toLocaleString('zh-CN',{hour12:false}):'';}
+async function loadExternalIntel(manual=false){
+  if(EXTERNAL_INTEL.loading)return;
+  EXTERNAL_INTEL.loading=true;EXTERNAL_INTEL.error='';
+  const btn=$('#intelRefreshBtn');btn.disabled=true;btn.textContent='正在自动处理…';
+  setIntelState('intelFetchState','读取中','blue');
+  setIntelState('intelBriefState','等待生成','gray');setIntelState('intelAnalyzeState','等待分析','gray');setIntelState('intelAlertState','等待预警','gray');
+  try{
+    const response=await fetch('assets/external-intel.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const payload=await response.json();
+    if(!payload||!Array.isArray(payload.items))throw new Error('情报源格式不正确');
+    EXTERNAL_INTEL.items=payload.items;EXTERNAL_INTEL.notice=payload.notice||'';EXTERNAL_INTEL.loaded=true;EXTERNAL_INTEL.lastUpdated=new Date();
+    const alerts=externalAlerts();
+    setIntelState('intelFetchState','已读取 '+payload.items.length+' 条','green');
+    setIntelState('intelBriefState','已自动生成','green');
+    setIntelState('intelAnalyzeState','已完成关联','green');
+    setIntelState('intelAlertState','已生成 '+alerts.length+' 项','green');
+    refreshIntelViews();
+    if(manual)toast('已自动读取 '+payload.items.length+' 条虚构情报，并生成快报与 '+alerts.length+' 项预警');
+  }catch(err){
+    EXTERNAL_INTEL.items=[];EXTERNAL_INTEL.loaded=false;EXTERNAL_INTEL.error=err.message;
+    setIntelState('intelFetchState','读取失败','red');setIntelState('intelBriefState','未执行','gray');setIntelState('intelAnalyzeState','未执行','gray');setIntelState('intelAlertState','未执行','gray');
+    refreshIntelViews();
+    if(manual)toast('情报源读取失败：'+err.message);
+  }finally{
+    EXTERNAL_INTEL.loading=false;btn.disabled=false;btn.textContent='立即刷新并分析';
+  }
+}
+function refreshIntelViews(){renderIntel();renderExternalIntel();renderAlerts();renderAlertPie();}
+function renderExternalIntel(){
+  $('#intelNotice').textContent=(EXTERNAL_INTEL.notice?EXTERNAL_INTEL.notice+' ':'')+'当前静态演示通过 HTTP 自动抓取随站 JSON，每 60 秒自动刷新；不代表正在访问真实外部网站。真实互联网持续抓取需另行配置后端或定时采集服务。';
+  $('#intelLastUpdate').textContent=EXTERNAL_INTEL.lastUpdated?'最近自动处理：'+intelTime():EXTERNAL_INTEL.error?'读取失败：'+EXTERNAL_INTEL.error:'尚未读取情报源';
+  renderIntelStats();renderIntelBrief();renderIntelAlerts();renderExternalIntelList();
+}
+function renderIntelStats(){
+  if(!EXTERNAL_INTEL.loaded){$('#intelStats').innerHTML=['情报总量','风险信号','机会信号','自动预警','平均相关度'].map(l=>`<div class="intel-stat"><div class="n">--</div><div class="l">${l}</div></div>`).join('');return;}
+  const items=intelItems(),alerts=items.filter(i=>i.autoAlert);
+  const avg=Math.round(items.reduce((s,i)=>s+i.relevance,0)/items.length);
+  const stats=[['情报总量',items.length+' 条','blue'],['风险信号',items.filter(i=>i.signal==='风险').length+' 条','red'],['机会信号',items.filter(i=>i.signal==='机会').length+' 条','green'],['自动预警',alerts.length+' 项','yellow'],['平均相关度',avg+'%','gold']];
+  $('#intelStats').innerHTML=stats.map(([l,n,c])=>`<div class="intel-stat ${c}"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+}
+function renderIntelBrief(){
+  if(!EXTERNAL_INTEL.loaded){$('#intelBrief').innerHTML='<div class="empty-state">'+(EXTERNAL_INTEL.error?'情报源读取失败：'+EXTERNAL_INTEL.error:'正在等待情报源读取…')+'</div>';$('#intelBriefTime').textContent='待生成';return;}
+  const items=intelItems(),alerts=items.filter(i=>i.autoAlert),red=alerts.filter(i=>i.lamp==='red');
+  const top=alerts.slice(0,3).map(i=>i.title).join('；');
+  let html=`<div class="brief-lead"><b>自动摘要：</b>本次处理 ${items.length} 条虚构情报，识别风险 ${items.filter(i=>i.signal==='风险').length} 条、机会 ${items.filter(i=>i.signal==='机会').length} 条，自动生成预警 ${alerts.length} 项，其中红色 ${red.length} 项。应优先核实高相关风险，再把机会事项转交业务评估。</div>`;
+  html+=`<div class="brief-section"><b>优先预警：</b>${top||'当前没有自动预警事项'}。</div>`;
+  html+=INTEL_TYPES.map(type=>{
+    const list=items.filter(i=>i.type===type),focus=list[0];
+    return `<div class="brief-section"><b>${type}（${list.length} 条）：</b>优先关注“${focus.title}”，信号为${focus.signal}、相关度 ${focus.relevance}%。自动建议：${focus.action}</div>`;
+  }).join('');
+  html+='<div style="font-size:11px;color:var(--txt3);margin-top:10px">本快报由前端规则自动组合生成，全部内容为新编虚构情报，不构成真实政策解读或经营建议。</div>';
+  $('#intelBrief').innerHTML=html;$('#intelBriefTime').textContent='已生成 · '+intelTime().slice(-8);
+}
+function renderIntelAlerts(){
+  if(!EXTERNAL_INTEL.loaded){$('#intelAlerts').innerHTML='<div class="empty-state">'+(EXTERNAL_INTEL.error?'读取失败，未生成预警':'预警将在自动分析后生成')+'</div>';$('#intelAlertCount').textContent='0 项';return;}
+  const alerts=externalAlerts();$('#intelAlertCount').textContent=alerts.length+' 项';
+  $('#intelAlerts').innerHTML=alerts.map(i=>`<div class="intel-alert" onclick="showIntelDetail('${i.id}')"><div class="flex" style="justify-content:space-between;gap:8px">${lampTag(i.lamp)}<span style="font-size:11px;color:var(--txt3)">${i.type} · 优先级 ${i.priority}</span></div><div class="ttl">${i.title}</div><div class="act">自动建议：${i.action}</div></div>`).join('')||'<div class="empty-state">当前没有外部预警</div>';
+}
+function renderExternalIntelList(){
+  const box=$('#externalIntelList');
+  if(!EXTERNAL_INTEL.loaded){box.innerHTML='<div class="empty-state">'+(EXTERNAL_INTEL.error?'情报源读取失败：'+EXTERNAL_INTEL.error:'正在自动读取情报源…')+'</div>';$('#intelResultCount').textContent='0 条';return;}
+  const type=$('#fIntelType').value,signal=$('#fIntelSignal').value,alert=$('#fIntelAlert').value;
+  const items=intelItems().filter(i=>(!type||i.type===type)&&(!signal||i.signal===signal)&&(!alert||(alert==='track'?!i.autoAlert:i.lamp===alert&&i.autoAlert)));
+  $('#intelResultCount').textContent=items.length+' 条';
+  box.innerHTML=items.map(i=>{
+    const signalCls=i.signal==='风险'?'red':i.signal==='机会'?'green':'yellow';
+    return `<article class="intel-item ${i.autoAlert?i.lamp:'green'}">
+      <div class="intel-meta"><span class="tag blue">${i.type}</span><span class="tag ${signalCls}">${i.signal}</span><span>${i.source}</span><span>${i.date}</span></div>
+      <h4>${i.title}</h4><div class="sum">${i.summary}</div>
+      <div class="analysis"><b>影响研判：</b>${i.impact}<br><b>自动建议：</b>${i.action}</div>
+      <div class="intel-foot"><span class="tag gold">优先级 ${i.priority}</span>${i.autoAlert?lampTag(i.lamp):'<span class="tag gray">持续跟踪</span>'}${i.indicator?`<button class="btn ghost sm" onclick="gotoInd('${i.indicator.code}')">关联：${i.indicator.name}</button>`:''}<button class="btn sm push" onclick="showIntelDetail('${i.id}')">查看分析</button></div>
+    </article>`;
+  }).join('')||'<div class="empty-state">没有符合筛选条件的情报</div>';
+}
+function resetIntelFilters(){$('#fIntelType').value='';$('#fIntelSignal').value='';$('#fIntelAlert').value='';renderExternalIntelList();}
+function showIntelDetail(id){
+  const i=intelItems().find(x=>x.id===id);if(!i)return;
+  openModal(i.type+' · 自动情报分析',`<div class="ai-gen">
+    <div class="sec"><b>${i.title}</b><br><span style="color:var(--txt3);font-size:12px">${i.id} · ${i.source} · ${i.date} · ${i.signal}信号</span></div>
+    <div class="sec"><b>情报摘要</b>${i.summary}</div>
+    <div class="sec"><b>自动影响研判</b>${i.impact}</div>
+    <div class="sec"><b>自动处理结果</b>原始相关度 ${i.relevance}%，结合关联指标灯色后的综合优先级为 ${i.priority}；${i.autoAlert?'已自动生成'+(i.lamp==='red'?'红色':'黄色')+'预警，并同步进入预警中心。':'当前列入持续跟踪，不自动生成风险预警。'}</div>
+    <div class="sec"><b>建议动作</b>${i.action}</div>
+    ${i.indicator?`<div class="sec"><b>关联内部指标</b>${i.indicator.name}：实际 ${i.indicator.actual}${i.indicator.unit}，目标 ${i.indicator.target}${i.indicator.unit}，当前${i.indicator.lamp==='red'?'红灯':i.indicator.lamp==='yellow'?'黄灯':'绿灯'}。 <button class="btn ghost sm" onclick="closeModal();gotoInd('${i.indicator.code}')">查看指标</button></div>`:''}
+    <div style="color:var(--txt3);font-size:12px">本条为随站发布的新编虚构情报，分析结果由预置规则自动生成，未实时访问外部网站，需人工核实后使用。</div>
+  </div>`);
+}
+
+/* ================== 指标监控 ================== */
+let selInd='QY-02';
+function renderIndTable(){
+  const monitor=$('#fMonitor').value,timing=$('#fTiming').value,lamp=$('#fLamp').value;
+  const rows=D().indicators.filter(d=>(!monitor||d.monitor===monitor)&&(!timing||d.timing===timing)&&(!lamp||d.lamp===lamp));
+  $('#indTable tbody').innerHTML=rows.map(d=>`
+    <tr class="${d.code===selInd?'sel':''}" onclick="selInd='${d.code}';renderIndTable();renderIndTrend();">
+      <td class="num">${d.code}</td><td><b>${d.name}</b></td><td><span class="tag blue">${d.monitor}</span><small class="timing-tag">${d.timing}</small></td>
+      <td class="num">${d.target}${d.unit}</td><td class="num">${d.actual}${d.unit}</td>
+      <td><span class="rate ${rateCls(d.rate,d.dir)}">${d.rate}%</span></td>
+      <td class="num" style="color:${d.yoy>=0?'var(--green)':'var(--red)'}">${d.yoy>=0?'+':''}${d.yoy}%</td>
+      <td>${lampTag(d.lamp)}</td>
+      <td><button class="btn gold sm" onclick="event.stopPropagation();aiAttribute('${d.code}')">✦ 归因</button></td>
+    </tr>`).join('')||'<tr><td colspan="9" style="text-align:center;color:var(--txt3)">无匹配指标</td></tr>';
+}
+function renderIndTrend(){
+  const d=D().indicators.find(x=>x.code===selInd);if(!d)return;
+  $('#trendTitle').textContent=`${d.name} · 趋势分析（${d.unit}）`;
+  const c=mkChart('indTrend');if(!c)return;
+  const tgt=d.trend.map((_,i)=>{
+    if(d.unit==='%'||d.code==='QS-01'||['月','次','天','倍'].includes(d.unit))return d.target;
+    if(d.unit==='项'||d.unit==='万元/人')return +(d.target*(i+1)/12).toFixed(1);
+    return +(d.target/12).toFixed(1);
+  });
+  const fc=d.trend.map((v,i)=>i<8?null:+(v*1.02).toFixed(1));
+  c.setOption({tooltip:{trigger:'axis'},grid:{left:60,right:20,top:40,bottom:30},
+    legend:{data:['实际值','目标参考','AI预测'],textStyle:{color:'#5a6b85'}},
+    xAxis:{type:'category',data:MONTHS},yAxis:{type:'value',name:d.unit,splitLine:{lineStyle:{color:'#eef2f7'}}},
+    series:[
+      {name:'实际值',type:'line',smooth:true,data:d.trend,lineStyle:{width:3,color:'#2b6cb0'},itemStyle:{color:'#2b6cb0'},areaStyle:{color:'rgba(43,108,176,.12)'}},
+      {name:'目标参考',type:'line',data:tgt,lineStyle:{type:'dashed',color:'#c9a227'},itemStyle:{color:'#c9a227'},symbol:'none'},
+      {name:'AI预测',type:'line',smooth:true,data:fc,lineStyle:{type:'dotted',width:3,color:'#e1493e'},itemStyle:{color:'#e1493e'}}]});
+}
+function gotoInd(code){switchPage('indicators');selInd=code;renderIndTable();renderIndTrend();}
+
+/* ================== 举措监控 ================== */
+function renderInit(){
+  let tot=0,n=0,done=0,lag=0,doing=0;
+  D().initiatives.forEach(g=>g.items.forEach(it=>{tot+=it.prog;n++;if(it.status==='done')done++;else if(it.status==='lag')lag++;else doing++;}));
+  const avg=Math.round(tot/n);
+  $('#initStat').innerHTML=[
+    ['举措总数',n,'blue'],['平均完成率',avg+'%','green'],['滞后举措',lag,'red'],['已完成举措',done,'yellow']
+  ].map(([l,v,c])=>`<div class="card" style="text-align:center;border-top:3px solid var(--${c})"><div style="font-size:30px;font-weight:800;color:var(--navy);font-family:Arial">${v}</div><div style="color:var(--txt2);font-size:13px;margin-top:4px">${l}</div></div>`).join('');
+  $('#initTree').innerHTML=D().initiatives.map((g,gi)=>{
+    const gAvg=Math.round(g.items.reduce((s,i)=>s+i.prog,0)/g.items.length);
+    return `<div class="init-group ${gi===0?'open':''}">
+      <div class="init-ghead" onclick="this.parentElement.classList.toggle('open')">
+        <span class="arrow">▶</span><b>${gi+1}. ${g.cat}</b>
+        <span class="tag gray">${g.items.length}项</span>
+        <div class="pbar" style="flex:1;max-width:200px;margin-left:auto"><i class="${gAvg>=90?'green':gAvg>=60?'':'red'}" style="width:${gAvg}%"></i></div>
+        <span class="rate ${gAvg>=90?'green':gAvg>=60?'yellow':'red'}">${gAvg}%</span>
+      </div>
+      <div class="init-gbody">${g.items.map(it=>{
+        const st=it.status==='done'?'<span class="tag green">已完成</span>':it.status==='lag'?'<span class="tag red">滞后</span>':'<span class="tag blue">进行中</span>';
+        const pc=it.status==='done'?'green':it.status==='lag'?'red':'';
+        return `<div class="init-item">
+          <div class="nm"><b>${it.name}</b><div class="ms">里程碑：${it.ms} · 责任：${it.dept}</div></div>
+          <div class="gantt" title="时间线"><div class="bar" style="left:${it.start}%;width:${it.end-it.start}%;opacity:.85"></div><div class="ms-dot" style="left:${it.end}%"></div></div>
+          <div class="pbar" style="width:90px"><i class="${pc}" style="width:${it.prog}%"></i></div>
+          <span class="rate ${it.prog>=90?'green':it.prog>=60?'yellow':'red'}" style="width:46px;text-align:right">${it.prog}%</span>
+          ${st}
+        </div>`;}).join('')}
+      </div></div>`;}).join('');
+}
+
+/* ================== 预警中心 ================== */
+function alertList(){
+  const arr=[];
+  const departments={'一利五率':'计划财务部','规模类':'市场运营部','效益类':'运营管理部','创新类':'技术管理部','风险类':'风险管理部'};
+  D().indicators.forEach(d=>{if(d.lamp!=='green')arr.push({obj:d.name,type:'战略指标',lamp:d.lamp,level:d.lamp==='red'?'重要':'一般',time:'2026-10-18',dept:departments[d.cat]||'运营管理部',cur:`${d.actual}/${d.target}${d.unit}`,status:d.lamp==='red'?'整改演示':'待核实'});});
+  D().initiatives.forEach(g=>g.items.forEach(it=>{if(it.status==='lag')arr.push({obj:it.name,type:'战略举措',lamp:'red',level:'重要',time:'2026-10-12',dept:it.dept,cur:`${it.prog}%/100%`,status:'整改演示'});}));
+  externalAlerts().forEach(i=>arr.push({id:i.id,obj:i.title,type:'外部·'+i.type,lamp:i.lamp,level:i.lamp==='red'?'重要':'一般',time:i.date,dept:'战略管理部',cur:`相关度 ${i.relevance}% · 优先级 ${i.priority}`,status:i.lamp==='red'?'自动红色预警':'自动黄色预警',external:true}));
+  return arr;
+}
+function countAlerts(){
+  const ind=D().indicators,ext=externalAlerts();
+  const red=ind.filter(d=>d.lamp==='red').length+ext.filter(i=>i.lamp==='red').length;
+  const yellow=ind.filter(d=>d.lamp==='yellow').length+ext.filter(i=>i.lamp==='yellow').length;
+  const green=ind.filter(d=>d.lamp==='green').length;
+  return {red,yellow,green};
+}
+function renderAlerts(){
+  const list=alertList();const c=countAlerts(),external=externalAlerts().length;
+  $('#alertStat').innerHTML=[
+    ['红灯预警（含外部）',c.red,'red'],['黄灯预警（含外部）',c.yellow,'yellow'],['绿灯（内部正常）',c.green,'green'],['外部自动预警',external,'blue']
+  ].map(([l,v,cl])=>`<div class="astat ${cl}"><div class="n">${v}</div><div class="l">${l}</div></div>`).join('');
+  $('#alertTable tbody').innerHTML=list.map(a=>`
+    <tr><td><b>${a.obj}</b></td><td><span class="tag ${a.external?'gold':a.type==='战略指标'?'blue':'gray'}">${a.type}</span></td>
+      <td>${lampTag(a.lamp)}</td><td>${a.level==='重要'?'<span class="tag red">重要</span>':'<span class="tag yellow">一般</span>'}</td>
+      <td class="num">${a.time}</td><td>${a.dept}</td><td class="num">${a.cur}</td>
+      <td><span class="tag ${a.status.includes('红色')||a.status==='整改演示'?'red':'yellow'}">${a.status}</span></td>
+      <td><button class="btn ghost sm" onclick="${a.external?`showIntelDetail('${a.id}')`:`toast('功能演示：此处可进入纠偏处置流程')`}">${a.external?'分析':'处置'}</button></td></tr>`).join('')
+    ||'<tr><td colspan="9" style="text-align:center;color:var(--txt3)">暂无预警，战略执行良好</td></tr>';
+}
+
+/* ================== 报告中心 ================== */
+function renderReports(){
+  $('#reportList').innerHTML=D().reports.map((r,i)=>`
+    <div class="rep-item" onclick="previewReport(${i})">
+      <div class="rep-ic">${r.icon}</div>
+      <div class="info"><b>${r.name}</b><div class="m">类型：${r.type} · 生成方式：${r.gen} · 报送时限：${r.ddl}</div></div>
+      <span class="tag ${r.status.includes('待')?'yellow':r.status.includes('未')?'gray':'green'}">${r.status}</span>
+      <button class="btn ghost sm" onclick="event.stopPropagation();previewReport(${i})">预览</button>
+      <button class="btn sm" onclick="event.stopPropagation();toast('功能演示：正式版本可导出《${r.name}》')">导出</button>
+    </div>`).join('');
+}
+function previewReport(i){
+  const r=D().reports[i];const p=$('#repPreview');
+  const revenue=D().indicators.find(d=>d.code==='QY-02');
+  const profit=D().indicators.find(d=>d.code==='ZH-01');
+  const redNames=D().indicators.filter(d=>d.lamp==='red').map(d=>d.name);
+  let total=0,count=0;const done=[],lag=[];
+  D().initiatives.forEach(g=>g.items.forEach(it=>{total+=it.prog;count++;if(it.status==='done')done.push(it.name);if(it.status==='lag')lag.push(it.name);}));
+  p.classList.add('show');
+  p.innerHTML=`<h4>${r.name}（虚构内容预览）</h4>
+    <p><b>一、指标执行情况：</b>本组虚构数据中，营业收入为 ${revenue.actual} 万元，完成率 ${revenue.rate}%；利润总额为 ${profit.actual} 万元，完成率 ${profit.rate}%。以上内容仅用于展示指标引用方式。</p>
+    <p><b>二、战略举措落地情况：</b>八类举措共 ${count} 项，平均进度 ${Math.round(total/count)}%。已完成示例包括${done.join('、')}；需要关注的示例举措为${lag.join('、')}。</p>
+    <p><b>三、预警事项：</b>${redNames.length?`当前示例红灯指标为${redNames.join('、')}，演示系统将其列入待核实清单。`:'当前示例没有红灯指标，系统继续保留常规跟踪。'} 所有预警均为前端规则模拟，不构成经营判断。</p>
+    <p><b>四、下一步工作演示：</b>先核实指标口径与业务事实，再为滞后举措明确下一节点、责任人和复盘时间；改进结果在下一周期继续跟踪。</p>
+    <p style="color:var(--txt3);font-size:12px;margin-top:10px">本内容为新编虚构数据与预置文本的组合演示，未调用真实模型、企业知识库或客户资料，不可作为真实报告使用。</p>`;
+  p.scrollIntoView({behavior:'smooth'});
+}
+function aiGenReport(){
+  const items=D().initiatives.flatMap(g=>g.items);
+  const lagCount=items.filter(it=>it.status==='lag').length;
+  openModal('AI 报告功能演示','<div class="loading"><div class="spin"></div>正在将新编虚构数据填入演示报告模板…</div>');
+  setTimeout(()=>{ $('#modalBody').innerHTML=`<div class="ai-gen">
+    <div class="sec"><b>✓ 数据演示</b>已读取 ${D().indicators.length} 项新编虚构指标的目标值、实际值与完成率。</div>
+    <div class="sec"><b>✓ 举措演示</b>已读取八类共 ${items.length} 项虚构举措，其中 ${lagCount} 项用于展示滞后预警。</div>
+    <div class="sec"><b>✓ 模板演示</b>已按“指标执行—举措进展—预警事项—下一步工作”的通用结构组合虚构内容。</div>
+    <div class="sec"><b>说明</b>当前为前端交互演示，未调用真实模型或生成真实报告。正式功能与部署方式以项目交付为准。</div>
+    <button class="btn gold" onclick="closeModal();switchPage('reports');previewReport(0)">查看虚构示例</button></div>`;},900);
+}
+
+/* ================== AI 归因 ================== */
+function openModal(title,html){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=html;$('#modalMask').classList.add('show');}
+function closeModal(){$('#modalMask').classList.remove('show');}
+function aiAttribute(code){
+  const d=D().indicators.find(x=>x.code===code);
+  openModal(d.name+' · 虚构归因演示','<div class="loading"><div class="spin"></div>正在匹配预置的虚构分析文本…</div>');
+  setTimeout(()=>{
+    const good=d.lamp==='green';
+    const related=D().indicators.filter(x=>x.code!==d.code&&(x.sector===d.sector||x.cat===d.cat)).slice(0,3).map(x=>x.name);
+    $('#modalBody').innerHTML=`<div class="ai-gen">
+      <div class="sec"><b>虚构指标现状</b>${d.name}：目标 ${d.target}${d.unit}，实际 ${d.actual}${d.unit}，完成率 <span class="rate ${rateCls(d.rate,d.dir)}">${d.rate}%</span>，同比 ${d.yoy>=0?'+':''}${d.yoy}%，当前为${d.lamp==='red'?'红灯':d.lamp==='yellow'?'黄灯':'绿灯'}。</div>
+      <div class="sec"><b>预置归因文本</b>${good?'本段仅展示达成情形下的分析结构：可从目标设置、执行节奏和协同机制三个方面归纳做法，再由管理人员判断是否符合实际。':'本段仅展示偏差情形下的核查结构：①先确认目标口径与数据来源；②再检查关键节点和资源安排；③最后核实跨部门协同事项。以上不是对任何企业的真实诊断。'}</div>
+      <div class="sec"><b>关联指标演示</b>${related.length?`可从同一虚构业务板块或类别的“${related.join('”“')}”继续查看。`:'当前没有可关联的虚构指标。'}</div>
+      <div class="sec"><b>预置建议文本</b>${good?'持续记录关键节点与复核结果，保持指标口径一致。':'先核实事实，再明确下一节点、责任人和复盘时间；不以演示文本替代管理判断。'}</div>
+      <div style="color:var(--txt3);font-size:12px">当前为前端预置文本演示，未调用真实模型、企业知识库或外部数据。</div>
+    </div>`;},900);
+}
+function aiBatchAttribute(){
+  const alerts=alertList();
+  const focus=alerts.slice(0,3).map(a=>a.obj).join('、');
+  openModal('AI 批量归因演示','<div class="loading"><div class="spin"></div>正在读取新编虚构预警清单…</div>');
+  setTimeout(()=>{$('#modalBody').innerHTML=`<div class="ai-gen"><div class="sec"><b>✓ 演示完成</b>已展示 ${alerts.length} 项虚构预警对象的批量归因入口，未向任何部门推送信息。</div><div class="sec"><b>清单示例</b>${focus||'当前没有预警对象'}。此处仅演示批量处理流程，不形成真实风险结论。</div><button class="btn gold" onclick="closeModal();switchPage('alerts')">前往预警中心</button></div>`;},900);
+}
+
+/* ================== AI 问答 ================== */
+function toggleAI(show){$('#aiPanel').classList.toggle('show',show);}
+$('#aiFab').onclick=()=>toggleAI(!$('#aiPanel').classList.contains('show'));
+function answerExternal(){
+  if(!EXTERNAL_INTEL.loaded)return EXTERNAL_INTEL.error?'外部情报源读取失败：'+EXTERNAL_INTEL.error:'正在自动读取外部情报源，请稍后再次询问。';
+  const alerts=externalAlerts(),red=alerts.filter(i=>i.lamp==='red').length;
+  const top=alerts.slice(0,3).map(i=>`“${i.title}”（${i.lamp==='red'?'红色':'黄色'}，优先级 ${i.priority}）`).join('、');
+  return `系统已从随站虚构情报源自动识别 ${alerts.length} 项外部预警，其中红色 ${red} 项。优先关注${top||'当前无重点预警'}。这些条目已自动进入预警中心；内容为虚构演示，并非实时互联网采集或真实风险结论。`;
+}
+const QA={
+  '外部':answerExternal,
+  '情报':answerExternal,
+  '利润总额':()=>{const d=D().indicators.find(x=>x.code==='ZH-01');return `虚构案例中的利润总额目标为 ${d.target} 万元，实际值为 ${d.actual} 万元，完成率 ${d.rate}%，当前为${d.lamp==='red'?'红灯':d.lamp==='yellow'?'黄灯':'绿灯'}。以上数值仅用于功能演示。`;},
+  '滞后':()=>{const l=[];D().initiatives.forEach(g=>g.items.forEach(it=>{if(it.status==='lag')l.push(it.name);}));return `新编数据中设置了 ${l.length} 项滞后举措：${l.join('、')}。可在预警中心体验处置入口，正式管理中应先核实实际进展。`;},
+  '研发':()=>{const d=D().indicators.find(x=>x.code==='ZH-05');return `虚构案例的研发经费投入强度目标为 ${d.target}%，实际值为 ${d.actual}%，完成率 ${d.rate}%。该问答展示指标检索方式，不代表真实企业表现。`;},
+  '两金':()=>{const d=D().indicators.find(x=>x.code==='FX-01');return `虚构案例的两金占营收比重为 ${d.actual}%，目标为 ${d.target}%，用于展示风险指标预警。预置核查顺序为：确认口径、核实账龄与库存结构、明确改进节点。`;},
+  '营业收入':()=>{const d=D().indicators.find(x=>x.code==='QY-02');return `虚构案例的营业收入目标为 ${d.target} 万元，实际值为 ${d.actual} 万元，完成率 ${d.rate}%，当前为${d.lamp==='red'?'红灯':d.lamp==='yellow'?'黄灯':'绿灯'}。`;},
+  '商机':()=>{const a=D().indicators.find(x=>x.code==='QS-01'),b=D().indicators.find(x=>x.code==='QS-02'),c=D().indicators.find(x=>x.code==='QS-03');return `市场拓展先行指标均为虚构数据：有效商机储备额 ${a.actual} 万元、中标率 ${b.actual}%、在手订单覆盖 ${c.actual} 个月。三项可结合观察未来收入储备，不能单独作为业绩承诺。`;}
+};
+function askAI(preset){
+  const input=$('#aiInput');const q=preset||input.value.trim();if(!q)return;
+  const body=$('#aiBody');
+  const mine=document.createElement('div');mine.className='msg me';mine.textContent=q;body.appendChild(mine);
+  input.value='';body.scrollTop=body.scrollHeight;
+  const thinking=document.createElement('div');thinking.className='msg bot';thinking.innerHTML='<span style="color:var(--blue)">正在匹配虚构演示规则…</span>';body.appendChild(thinking);body.scrollTop=body.scrollHeight;
+  setTimeout(()=>{
+    let ans='';
+    for(const k in QA){if(q.includes(k)){ans=QA[k]();break;}}
+    if(!ans){const c=countAlerts();ans=`当前${ENTS[CUR].name}全部为新编虚构数据：红灯 ${c.red} 项、黄灯 ${c.yellow} 项、绿灯 ${c.green} 项。可继续询问利润总额、营业收入、研发投入或滞后举措。`;}
+    thinking.textContent=ans;body.scrollTop=body.scrollHeight;
+  },500);
+}
+$('#aiInput').addEventListener('keydown',e=>{if(e.key==='Enter')askAI();});
+
+/* ================== 导航与初始化 ================== */
+function switchPage(p){
+  $$('.page').forEach(s=>s.classList.remove('active'));
+  $('#page-'+p).classList.add('active');
+  $$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  setTimeout(()=>{Object.values(charts).forEach(c=>c.resize());},60);
+}
+$$('.nav button').forEach(b=>b.onclick=()=>switchPage(b.dataset.page));
+$('#entSelect').onchange=e=>{CUR=e.target.value;renderAll();toast('已切换至：'+ENTS[CUR].name+'，全部为新编数据');};
+function renderAll(){renderKPI();renderMainTrend();renderGauge();renderRateBar();renderAlertPie();renderIntel();renderExternalIntel();renderIndTable();renderIndTrend();renderInit();renderAlerts();renderReports();}
+$('#dateTag').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'});
+window.addEventListener('resize',()=>Object.values(charts).forEach(c=>c.resize()));
+$('#modalMask').addEventListener('click',e=>{if(e.target.id==='modalMask')closeModal();});
+renderAll();
+loadExternalIntel();
+setInterval(()=>loadExternalIntel(false),60000);
+</script>
+</body>
+</html>
