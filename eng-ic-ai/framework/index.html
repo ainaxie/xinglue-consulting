@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工程设计院内控+AI通用模型 · 对外发布框架</title>
+<style>
+:root{--ink:#12232e;--ink2:#3d5566;--line:#dfe6eb;--navy:#0f2b46;--teal:#1f7a8c;--gold:#b8893b;--bg:#f6f8fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif;font-size:15px;line-height:1.8}
+.page{max-width:960px;margin:0 auto;background:#fff;box-shadow:0 0 40px rgba(15,43,70,.06)}
+.cover{background:linear-gradient(135deg,#0f2b46,#1f5a6e);color:#fff;padding:70px 56px 54px}
+.cover .kick{font-size:12px;letter-spacing:.3em;color:#9dc0cf;margin-bottom:14px}
+.cover h1{font-size:34px;margin:0 0 12px;line-height:1.35;font-weight:800}
+.cover h1 span{color:#e5c27a}
+.cover .sub{font-size:14.5px;color:#c9dbe6;max-width:680px;line-height:1.9}
+.cover .meta{margin-top:28px;font-size:12.5px;color:#a8c2d2;letter-spacing:.02em}
+.body{padding:46px 56px 60px}
+h2{font-size:22px;margin:44px 0 10px;padding-left:12px;border-left:5px solid var(--teal);font-weight:800;line-height:1.4}
+h2:first-of-type{margin-top:0}
+h2 .no{color:var(--teal);font-size:13px;margin-right:10px;letter-spacing:.1em}
+h3{font-size:16.5px;color:#173f63;margin:26px 0 8px}
+h3:before{content:"";display:inline-block;width:6px;height:6px;background:var(--gold);margin-right:8px;vertical-align:middle;transform:rotate(45deg)}
+p{color:var(--ink2);margin:8px 0}
+ul,ol{color:var(--ink2);padding-left:22px}
+li{margin:4px 0}
+.lead{background:#eef5f7;border-left:4px solid var(--teal);padding:14px 18px;color:#2b4b5a;font-size:14.5px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;background:#fff}
+th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-weight:600;font-size:12.4px}
+td{padding:8px 10px;border-bottom:1px solid #eef3f6;vertical-align:top;color:var(--ink2);line-height:1.7}
+tbody tr:nth-child(even) td{background:#fafcfd}
+table,th,td{border:1px solid #e3ebf0}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11.5px;font-weight:600}
+.b1{background:#fbeeee;color:#a63d40}.b2{background:#faf3e6;color:#b8893b}.b3{background:#e8f3f5;color:#1f7a8c}
+/* 架构图 */
+.arch{margin:18px 0;border:1px solid var(--line);border-radius:8px;padding:16px;background:#fff}
+.layer{display:flex;align-items:center;gap:10px;margin:8px 0}
+.layer .tag{flex:0 0 96px;font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.06em}
+.layer .box{flex:1;border:1px solid #cfdbe4;border-radius:6px;padding:10px 14px;background:#f8fbfc;font-size:13px;color:#33505f}
+.layer .box b{color:var(--navy)}
+.layer.g1 .box{background:#eaf3f6;border-color:#b7d3dc}
+.layer.g2 .box{background:#f4f1ea;border-color:#ddd0b8}
+.layer.g3 .box{background:#eef1f6;border-color:#c3cfdf}
+.layer.g4 .box{background:#e8f3f5;border-color:#a9cfd8}
+.layer.g5 .box{background:#faf3e6;border-color:#e0c79a}
+.flow{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.flow div{flex:1;min-width:110px;border:1px solid #b7d3dc;background:#f3f9fa;border-radius:6px;padding:8px 10px;font-size:12px;color:#2b4b5a;text-align:center}
+.note{background:#faf3e6;border-left:4px solid var(--gold);padding:12px 16px;font-size:13.4px;color:#6b5426;margin:14px 0}
+.footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:#8aa3b3;line-height:1.9}
+@media print{body{background:#fff}.page{box-shadow:none;max-width:none}.cover{page-break-after:always}h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="cover">
+  <div class="kick">ENGINEERING DESIGN · INTERNAL CONTROL × AI</div>
+  <h1>工程设计院内控 + AI 通用模型<br><span>对外发布框架</span></h1>
+  <div class="sub">面向工程设计行业的通用内控智能化框架。以业务流程与采购流程为主线，融合五部委内部控制规范与 COSO 风险管理框架，给出可落地的场景、数据与治理设计，不依附于任何单一企业。</div>
+  <div class="meta">版本 V1.0　|　适用范围：工程设计、勘察设计、工程咨询类企业　|　用途：对外交流与方案研讨</div>
+</div>
+
+<div class="body">
+
+<h2><span class="no">01</span>模型定位</h2>
+<p class="lead">设计院的内控难点不在"没有制度"，而在<b>制度多、流程长、证据散、人工控制占比高</b>。AI 的价值不是替代内控，而是把"写在制度里的控制"变成"跑在数据里的控制"。</p>
+
+<table>
+<tr><th style="width:150px">维度</th><th>传统内控</th><th>内控 + AI</th></tr>
+<tr><td>控制触发</td><td>按需、靠人记得</td><td>事件驱动，系统在关键节点自动校验</td></tr>
+<tr><td>证据形态</td><td>纸质单据、文档</td><td>结构化数据、可追溯证据链</td></tr>
+<tr><td>风险识别</td><td>年度评估、专家打分</td><td>月度 KRI、动态风险热力图</td></tr>
+<tr><td>监督方式</td><td>抽样、访谈</td><td>全量扫描、自动取证、智能起草</td></tr>
+<tr><td>人的角色</td><td>执行与判断</td><td>决策与复核，AI 承担初筛与跟踪</td></tr>
+</table>
+
+<div class="note"><b>三条边界：</b>不重建体系（沿用既有流程与控制点）；不替代决定（定标、付款、人事、重大合同仍由人决定）；不放弃留痕（每个结论都可回溯到数据、规则与版本）。</div>
+
+<h2><span class="no">02</span>总体架构：五层双流闭环</h2>
+
+<div class="arch">
+  <div class="layer g5"><div class="tag">治理层</div><div class="box"><b>模型治理 · 数据合规 · 人工复核 · 留痕审计 · 效果评估</b></div></div>
+  <div class="layer g4"><div class="tag">应用层</div><div class="box"><b>业务流场景</b>（投标、校审、进度、收款）　<b>采购流场景</b>（合规、围标、三单匹配）　<b>监督场景</b>（穿行测试、缺陷识别）</div></div>
+  <div class="layer g3"><div class="tag">模型层</div><div class="box"><b>规则引擎</b>（确定对错） · <b>文档智能</b>（OCR/抽取） · <b>大模型 RAG</b>（理解与生成） · <b>异常检测</b>（统计/预测） · <b>图分析</b>（关联关系）</div></div>
+  <div class="layer g2"><div class="tag">知识层</div><div class="box"><b>制度库 · 流程控制库 · 风险库 · 权责库 · 证据库</b>，并以知识图谱打通"条款—风险—控制—岗位—证据"</div></div>
+  <div class="layer g1"><div class="tag">数据层</div><div class="box"><b>主数据</b>（项目/合同/供应商/人员） · <b>业务数据</b>（业财/OA/招采/档案） · <b>文档数据</b>（标书/合同/图纸） · <b>外部数据</b>（工商/司法/信用）</div></div>
+</div>
+
+<div class="flow">
+  <div>感知<br>事件触发</div>
+  <div>识别<br>规则＋模型</div>
+  <div>预警<br>分级推送</div>
+  <div>处置<br>整改闭环</div>
+  <div>评价<br>回归改进</div>
+</div>
+
+<p>双流设计：<b>业务流</b>以项目为主线，覆盖从投标到收款的全生命周期；<b>采购流</b>以采购单为主线，覆盖从需求到供应商评价的全链路。两条流在"合同、资金、供应商"三处交汇，形成交叉校验。</p>
+
+<h2><span class="no">03</span>业务流框架</h2>
+<table>
+<tr><th style="width:70px">阶段</th><th style="width:160px">关键控制点</th><th>AI 应用场景</th><th style="width:80px">优先级</th></tr>
+<tr><td>B1 市场与投标决策</td><td>项目准入、业主资信</td><td>业主风险评分、资质业绩匹配、项目可行性提示</td><td><span class="badge b1">高</span></td></tr>
+<tr><td>B2 投标文件编制</td><td>合规性、报价一致性</td><td>招标条款逐条比对、废标风险清单、报价校验</td><td><span class="badge b1">高</span></td></tr>
+<tr><td>B3 合同评审</td><td>条款一致性、收款条件</td><td>投标承诺与合同比对、风险条款识别</td><td><span class="badge b1">高</span></td></tr>
+<tr><td>B4 项目策划</td><td>指导书、大纲、专业接口</td><td>策划要素完整性检查、工期与投入合理性</td><td><span class="badge b2">中</span></td></tr>
+<tr><td>B5 设计过程</td><td>输入评审、校审、会签</td><td>输入缺项预警、校审意见闭环跟踪、版本一致性</td><td><span class="badge b1">高</span></td></tr>
+<tr><td>B6 成果交付</td><td>出图审批、成果完整性</td><td>签章链校验、强条自查表核查、缺项清单</td><td><span class="badge b2">中</span></td></tr>
+<tr><td>B7 后期服务</td><td>设代履职、设计变更</td><td>日志与考勤一致性、变更审批链完整性</td><td><span class="badge b2">中</span></td></tr>
+<tr><td>B8 收费与归档</td><td>收款节点、收入确认、归档</td><td>收款条件自动判定、逾期分级、归档缺口报告</td><td><span class="badge b1">高</span></td></tr>
+</table>
+
+<h3>三个重点场景</h3>
+<ul>
+<li><b>投标合规自检</b>：把招标文件拆成"条款单元"，与投标响应逐条配对，输出"要求—响应—证据—结论"四列表，红色项必须人工复核后才能提交。</li>
+<li><b>校审闭环</b>：跟踪"意见—修改—复核"三元组，未闭环则拦截出图；版本哈希比对防止归档错版。</li>
+<li><b>进度与收款预警</b>：里程碑偏差分级推送；达到收款条件未开票自动生成任务；业主新增失信记录触发合同风险评估。</li>
+</ul>
+
+<h2><span class="no">04</span>采购流框架</h2>
+<table>
+<tr><th style="width:64px">环节</th><th style="width:160px">关键控制点</th><th>AI 应用场景</th><th style="width:80px">优先级</th></tr>
+<tr><td>P1 需求提出</td><td>必要性、规格、预算</td><td>预算余额校验、重复采购识别、品牌指向检测</td><td><span class="badge b1">高</span></td></tr>
+<tr><td>P2 计划与上限价</td><td>上限价测算依据</td><td>历史成交价对比、异常溢价提示</td><td><span class="badge b1">高</span></td></tr>
+<tr><td>P3 方式选择</td><td>适用条件、审批层级</td><td>方式合规校验、拆分采购聚合识别</td><td><span class="badge b1">高</span></td></tr>
+<tr><td>P4 寻源与资审</td><td>供应商库、邀请数量</td><td>库内状态校验、邀请集中度分析</td><td><span class="badge b1">高</span></td></tr>
+<tr><td>P5 评审与定标</td><td>评委组成、回避、公示</td><td>专家占比校验、评分离群分析、围标串标识别</td><td><span class="badge b1">高</span></td></tr>
+<tr><td>P6 合同签订</td><td>与采购文件一致、备案</td><td>要素比对、偏离高亮、备案时效提醒</td><td><span class="badge b1">高</span></td></tr>
+<tr><td>P7 履约与验收</td><td>验收标准、人员分离</td><td>验收要素核验、验收人与采购人重合检测</td><td><span class="badge b2">中</span></td></tr>
+<tr><td>P8 付款</td><td>三单匹配、付款比例</td><td>合同—验收—发票—付款四单交叉校验、重复付款拦截</td><td><span class="badge b1">高</span></td></tr>
+<tr><td>P9 供应商评价</td><td>六维度年度评价</td><td>自动打分、异常分值校验</td><td><span class="badge b2">中</span></td></tr>
+<tr><td>P10 淘汰与名单</td><td>不合格认定、禁入</td><td>触发条件识别、禁入期校验</td><td><span class="badge b2">中</span></td></tr>
+</table>
+
+<h3>三个重点场景</h3>
+<ul>
+<li><b>拆分采购识别</b>：按品类、供应商、项目、规格四个维度在时间窗内聚合，金额加总跨越招标阈值即提示；输出聚合明细与反证材料，由人工认定。</li>
+<li><b>围标串标识别</b>：报价指纹（分项相关性）、文档同源（元数据与错别字）、关联图谱（股权/人员/地址/账户）、行为异常（长期陪标）四类信号叠加，形成线索图与证据包。</li>
+<li><b>三单匹配付款</b>：合同、验收、发票、付款四单要素交叉校验；金额超节点比例、同一发票重复、供应商处于禁入期，均触发阻断或复核。</li>
+</ul>
+
+<h2><span class="no">05</span>能力组合与人机分工</h2>
+<table>
+<tr><th style="width:120px">层级</th><th style="width:200px">适用场景</th><th>机制</th></tr>
+<tr><td><b>建议级</b></td><td>判断复杂、后果重大</td><td>AI 给出建议与依据，人独立判断并签字，AI 结论不进入流程</td></tr>
+<tr><td><b>复核级</b></td><td>规则明确但存在例外</td><td>AI 出结论，人逐项确认后方可流转</td></tr>
+<tr><td><b>自动级</b></td><td>纯规则、低风险、可回滚</td><td>系统自动执行，异常才转人工</td></tr>
+</table>
+<p>技术选型遵循"规则优先、小模型优先、大模型克制使用"：能用确定性规则判断的不用模型；能用分类与抽取模型的不调用大模型；大模型只负责条款理解、文本生成与解释，且输出必须引用原文。</p>
+
+<h2><span class="no">06</span>数据与知识底座</h2>
+<table>
+<tr><th style="width:130px">组成部分</th><th>关键内容</th><th style="width:200px">建设要点</th></tr>
+<tr><td>主数据</td><td>项目、合同、供应商、客户、人员、科目</td><td>统一编码，三类主键贯通</td></tr>
+<tr><td>流程控制库</td><td>流程目录、控制矩阵、关键控制标记</td><td>字段完整，能被系统直接读取</td></tr>
+<tr><td>风险库</td><td>分级指标、评分、KRI、阈值</td><td>从"描述"升级为"可计算"</td></tr>
+<tr><td>权责库</td><td>事项 × 岗位 × 动作编码</td><td>支撑越权与不相容岗位校验</td></tr>
+<tr><td>证据库</td><td>表单、附件、审批记录、哈希</td><td>与控制点一一绑定，可追溯</td></tr>
+</table>
+
+<h2><span class="no">07</span>治理与合规</h2>
+<ul>
+<li><b>数据分级</b>：涉密（图纸、测绘）仅内网私有化部署；敏感（报价、成本、合同）按角色授权；公开数据方可使用外部服务。</li>
+<li><b>模型治理</b>：建立模型台账，记录用途、版本、负责人；月度监测准确率与漂移；变更需审批且可回滚。</li>
+<li><b>可解释</b>：每条结论展示触发规则、引用数据、证据片段，支持一键导出为审计底稿。</li>
+<li><b>责任边界</b>：AI 输出不替代管理责任；重大事项必须双人复核。</li>
+</ul>
+
+<h2><span class="no">08</span>实施路线</h2>
+<table>
+<tr><th style="width:80px">阶段</th><th style="width:120px">重点</th><th>关键动作</th><th style="width:180px">验收标准</th></tr>
+<tr><td>阶段一</td><td>规则化</td><td>流程与证据清单化；上线方式校验、备案时效、三单匹配、投标文件初筛</td><td>覆盖 10 个以上关键控制点；误报率 ≤20%</td></tr>
+<tr><td>阶段二</td><td>模型化</td><td>文档智能、拆分采购与围标识别、进度与收款预测、供应商画像</td><td>高风险预警召回率 ≥80%</td></tr>
+<tr><td>阶段三</td><td>闭环化</td><td>穿行测试自动化、缺陷智能识别、评价报告自动起草、KRI 月度化</td><td>评价工时下降 ≥40%</td></tr>
+</table>
+
+<h2><span class="no">09</span>预期价值</h2>
+<table>
+<tr><th style="width:200px">维度</th><th>变化</th></tr>
+<tr><td>控制覆盖</td><td>从"抽样检查"到"全量扫描"，控制点执行可观测</td></tr>
+<tr><td>风险发现</td><td>从"事后追责"到"事中拦截"，提前 3 个月以上</td></tr>
+<tr><td>监督效率</td><td>年度评价工时下降 40% 以上，证据链更完整</td></tr>
+<tr><td>管理成本</td><td>重复性核对由系统承担，人聚焦例外与判断</td></tr>
+</table>
+
+<div class="footer">
+本框架为通用方法论文档，不体现任何具体单位名称、内部制度条款与阈值参数，可用于对外交流与方案研讨。<br>
+落地时需结合企业自身制度、组织架构与信息系统情况做适配。版本 V1.0。
+</div>
+
+</div>
+</div>
+</body>
+</html>
